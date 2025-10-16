@@ -12,8 +12,9 @@ const todoSlice = createSlice({
     addTodo: (state, action) => {
       state.todos.push({
         id: Date.now(),
-        text: action.payload,
+        text: action.payload.text,
         completed: false, 
+        priority: action.payload.priority || "Medium",
       });
     },
     removeTodo: (state, action) => {
@@ -21,10 +22,26 @@ const todoSlice = createSlice({
     },
     toggleTodo: (state, action) => {
       const todo = state.todos.find((t) => t.id === action.payload);
-      if (todo) todo.completed = !todo.completed; // 👈 toggle completed
+      if (todo) todo.completed = !todo.completed; 
     },
-  },
+       editTodo: (state, action) => {
+       const { id, newText } = action.payload;
+       const todo = state.todos.find((t) => t.id === id);
+       if (todo) {
+       todo.text = newText;
+    }
+    },
+
+    setPriority: (state, action) => {
+      const { id, priority } = action.payload;
+      const todo = state.todos.find((t) => t.id === id);
+      if (todo) {
+        todo.priority = priority;
+      }
+    }
+
+  }
 });
 
-export const { addTodo, removeTodo, toggleTodo } = todoSlice.actions;
+export const { addTodo, removeTodo, toggleTodo,editTodo,setPriority} = todoSlice.actions;
 export default todoSlice.reducer;
